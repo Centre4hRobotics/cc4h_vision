@@ -1,0 +1,16 @@
+{
+    "debug": true,
+
+    "is table host": true,
+    "team number": 7204,
+
+    "camera":
+    {
+        "profile": "opencv_1280x800"
+    },
+
+    "field layout": "config/2026-rebuilt-andymark.json",
+
+    "whitelist": null,
+    "blacklist": null
+}
