@@ -1,6 +1,6 @@
 # cc4h_vision
 
-![Testing](https://github.com/Centre4hRobotics/cc4h_vision/actions/workflows/test.yml/badge.svg)
+![Testing](https://github.com/Centre4hRobotics/cc4h_vision/actions/workflows/test.yaml/badge.svg)
 
 This repository holds the source code for the Raspberry Pi-based AprilTag system for CC4H Robotics. Visit [learn.cc4hrobotics.org/programming/raspberry-pi](https://learn.cc4hrobotics.org/programming/raspberry-pi/) for background information and tutorials.
 
