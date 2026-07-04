@@ -1,0 +1,5 @@
+---
+Checks: *
+WarningsAsErrors: *
+SystemHeaders: false
+FormatStyle: 'file'

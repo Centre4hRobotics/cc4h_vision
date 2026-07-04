@@ -1,0 +1,21 @@
+{
+    "cameras": [
+        {
+            "global_index": 0,
+            "capture": {
+                "type": "opencv",
+                "camera_index": 0,
+                "color": true,
+                "resolution": {
+                    "x": 640,
+                    "y": 480
+                }
+            },
+            "calibration": "hhd",
+            "rotation": 90
+        }
+    ],
+
+    "allow": [4, 6, 7, 9, 12],
+    "deny": null
+}

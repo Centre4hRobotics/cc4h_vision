@@ -1,6 +1,6 @@
+**/build
+**/build
+CMakeUserPresets.json
 networktables.json
-*venv/
-**/__pycache__/
-**.png
-calibration/generated_profile.json
-.pytest_cache/
+**/.cache
+.aider*

@@ -1,0 +1,79 @@
+cmake_minimum_required(VERSION 3.31)
+
+project(cc4h_vision LANGUAGES CXX)
+
+option(CC4H_BUILD_TESTS "Build cc4h_vision tests?" ON)
+option(CC4H_BUILD_APPS "Build cc4h_vision apps?" ON)
+
+add_library(cc4h_vision STATIC)
+
+target_include_directories(cc4h_vision PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_sources(cc4h_vision PRIVATE
+    src/apriltag_detector.cpp
+    src/apriltag_filter.cpp
+    src/apriltag.cpp
+    src/camera_calibration.cpp
+    src/camera.cpp
+    src/coordinate_system.cpp
+    src/coordinate_transform.cpp
+    src/field.cpp
+    src/frame.cpp
+    src/gstreamer_capture.cpp
+    src/init_cameras.cpp
+    src/multitag.cpp
+    src/nt_entry.cpp
+    src/network_tables.cpp
+    src/opencv_capture.cpp
+    src/select_tag.cpp
+    src/variants.cpp
+    src/video_stream.cpp
+    src/virtual_capture.cpp
+)
+
+# Get dependencies
+
+find_package(OpenCV REQUIRED)
+
+add_subdirectory(extern/allwpilib)
+add_subdirectory(extern/json)
+add_subdirectory(extern/apriltag)
+add_subdirectory(extern/eigen)
+
+target_link_libraries(cc4h_vision PUBLIC
+    nlohmann_json
+    ntcore
+    cscore
+    cameraserver
+    wpiutil
+    wpinet
+    eigen
+    apriltag
+)
+target_link_libraries(cc4h_vision PUBLIC ${OpenCV_LIBS})
+
+# Examples
+if (CC4H_BUILD_APPS)
+    add_executable(single app/single.cpp)
+    add_executable(testing app/testing.cpp)
+    target_link_libraries(single PRIVATE cc4h_vision)
+    target_link_libraries(testing PRIVATE cc4h_vision)
+endif()
+
+# Tests
+if (CC4H_BUILD_TESTS)
+
+    include(CTest)
+    enable_testing()
+
+    add_subdirectory(extern/Catch2)
+    add_executable(unit_tests
+        tests/test_coordinates.cpp
+        tests/test.cpp
+        tests/test_multitag.cpp
+    )
+
+    target_link_libraries(unit_tests PRIVATE Catch2::Catch2WithMain cc4h_vision)
+    include(Catch)
+    catch_discover_tests(unit_tests)
+
+endif()

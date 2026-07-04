@@ -1,0 +1,62 @@
+#include "cc4h_vision/camera/camera.hpp"
+
+#include <variant>
+
+#include "cc4h_vision/cameras/variants.hpp"
+#include "nlohmann/json.hpp"
+
+cc4h_vision::Camera::Camera(const cc4h_vision::CameraCalibration& calibration,
+                            unsigned int rotation,
+                            const nlohmann::json& capture_settings) noexcept
+    : calibration(calibration),
+      rotate_dist(rotation),
+      capture(std::move(get_capture(capture_settings))),
+      raw_frame(Frame{color, calibration.resolution}),
+      gray_frame(Frame{false, calibration.resolution}),
+      color(std::visit([](const auto& c) { return c.color(); }, capture)) {}
+
+void cc4h_vision::Camera::update() noexcept {
+    std::visit([this](auto& c) { c.get_frame(raw_frame); }, capture);
+    if (!raw_frame.data.empty()) {
+        cv::cvtColor(raw_frame.data, gray_frame.data, cv::COLOR_RGB2GRAY);
+    }
+}
+
+cc4h_vision::Frame& cc4h_vision::Camera::get_raw_frame() noexcept {
+    return raw_frame;
+}
+
+cc4h_vision::Frame& cc4h_vision::Camera::get_gray_frame() noexcept {
+    return gray_frame;
+}
+const cc4h_vision::Frame& cc4h_vision::Camera::get_raw_frame() const noexcept {
+    return raw_frame;
+}
+const cc4h_vision::Frame& cc4h_vision::Camera::get_gray_frame() const noexcept {
+    return gray_frame;
+}
+void cc4h_vision::Camera::rotate_frame() noexcept {
+    switch (rotate_dist) {
+        case 0:
+            break;
+        case 90:
+            cv::rotate(raw_frame.data, raw_frame.data,
+                       cv::ROTATE_90_COUNTERCLOCKWISE);
+            cv::rotate(gray_frame.data, gray_frame.data,
+                       cv::ROTATE_90_COUNTERCLOCKWISE);
+            break;
+        case 180:
+            cv::rotate(raw_frame.data, raw_frame.data, cv::ROTATE_180);
+            cv::rotate(gray_frame.data, gray_frame.data, cv::ROTATE_180);
+            break;
+        case 270:
+            cv::rotate(raw_frame.data, raw_frame.data, cv::ROTATE_90_CLOCKWISE);
+            cv::rotate(gray_frame.data, gray_frame.data,
+                       cv::ROTATE_90_CLOCKWISE);
+            break;
+    }
+}
+const cc4h_vision::CameraCalibration& cc4h_vision::Camera::get_calibration()
+    const noexcept {
+    return calibration;
+}

@@ -1,52 +1,49 @@
-name: Run Automated Tests (Pytest)
+name: Unit Tests
 
 on:
   push:
-    branches: [ "main" ]
   pull_request:
+    branches: [ main ]
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-
+  run-tests:
+    runs-on: ubuntu-24.04
+    env:
+      CCACHE_VERSION: v1
+      CCACHE_DIR: ~/.ccache
+      CCACHE_MAXSIZE: "1G"
+      CCACHE_COMPRESS: "true"
+      CCACHE_COMPRESSLEVEL: "6"
+    timeout-minutes: 10
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.11.9'
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ runner.os }}-ccache-${{ env.CCACHE_VERSION }}
+          restore-keys: |
+            ${{ runner.os }}-ccache-${{ github.ref_name }}-
+            ${{ runner.os }}-ccache-
 
-    # Cache the virtual environment to speed up any subsequent runs
-    - name: Cache virtual environment
-      uses: actions/cache@v4
-      with:
-        path: ./.venv
-        key: ${{ runner.os }}-venv-${{ hashFiles('setup_testing_env.sh') }}
-        restore-keys: |
-          ${{ runner.os }}-venv-
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y ccache cmake ninja-build g++ libopencv-dev --no-install-recommends
 
-    - name: Setup testing environment
-      run: |
-        chmod +x setup/setup.sh
-        ./setup/setup.sh --testing
+      - name: Zero ccache statistics
+        run: ccache -z
 
-    - name: Run tests
-      # --junitxml creates a report file
-      run: ./.venv/bin/python3 -m pytest --junitxml=results.xml
+      - name: Configure
+        run: cmake -S . --preset debug-tests
 
-    - name: Upload test results
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: pytest-results
-        path: results.xml
+      - name: Build
+        run: cmake --build --preset debug-tests -j
 
-    - name: Interpret test results
-      uses: EnricoMi/publish-unit-test-result-action@v2
-      if: always()
-      with:
-        files: |
-          results.xml
+      - name: Run tests
+        run: ctest --preset default -j
+
+      - name: Display ccache performance
+        run: ccache -s

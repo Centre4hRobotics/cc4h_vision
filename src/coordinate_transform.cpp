@@ -1,0 +1,33 @@
+#include "cc4h_vision/math/coordinate_transform.hpp"
+
+#include "Eigen/Core"
+
+Eigen::Vector3d cc4h_vision::CoordinateTransform::apply(
+    const Eigen::Vector3d& v) const noexcept {
+    return C * v;
+}
+Eigen::Quaterniond cc4h_vision::CoordinateTransform::apply(
+    const Eigen::Quaterniond& q) const noexcept {
+    Eigen::Quaterniond Cq{C};
+    return (Cq * q * Cq.conjugate()).normalized();
+}
+Eigen::Matrix3d cc4h_vision::CoordinateTransform::apply(
+    const Eigen::Matrix3d& m) const noexcept {
+    return (C * m * C.transpose());
+}
+Eigen::Isometry3d cc4h_vision::CoordinateTransform::apply(
+    const Eigen::Isometry3d& i) const noexcept {
+    Eigen::Isometry3d out = Eigen::Isometry3d::Identity();
+    out.linear() = (C * i.linear() * C.transpose());
+    out.translation() = C * i.translation();
+    return out;
+}
+
+cc4h_vision::CoordinateTransform cc4h_vision::CoordinateTransform::between(
+    const CoordinateSystem& from, const CoordinateSystem& to) noexcept {
+    CoordinateTransform out{};
+
+    out.C = to.basis * from.basis.transpose();
+
+    return out;
+}
