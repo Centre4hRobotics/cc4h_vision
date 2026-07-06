@@ -45,7 +45,7 @@ int main() {
 
         // pass tags into multitag
         auto pose_opt = multitag(tags);
-        if (pose_opt.has_value()) {
+        if (pose_opt) {
             global_pose = *pose_opt;
         }
 
@@ -59,8 +59,11 @@ int main() {
             std::ranges::to<std::vector<long>>();
 
         if (best_tag != tags.end()) {
-            table["Best Tag Pose"] =
+            auto best_tag_pose =
                 best_tag->calculate_camera_to_tag(cameras[0].get_calibration());
+
+            table["Best Tag Pose"] = *best_tag_pose;
+
             table["Best Tag ID"] = best_tag->id;
         }
     }

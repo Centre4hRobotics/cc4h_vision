@@ -9,25 +9,30 @@ add_library(cc4h_vision STATIC)
 
 target_include_directories(cc4h_vision PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_sources(cc4h_vision PRIVATE
-    src/apriltag_detector.cpp
-    src/apriltag_filter.cpp
-    src/apriltag.cpp
-    src/camera_calibration.cpp
-    src/camera.cpp
-    src/coordinate_system.cpp
-    src/coordinate_transform.cpp
-    src/field.cpp
-    src/frame.cpp
-    src/gstreamer_capture.cpp
-    src/init_cameras.cpp
-    src/multitag.cpp
-    src/nt_entry.cpp
-    src/network_tables.cpp
-    src/opencv_capture.cpp
-    src/select_tag.cpp
-    src/variants.cpp
-    src/video_stream.cpp
-    src/virtual_capture.cpp
+    src/apriltag/apriltag_detector.cpp
+    src/apriltag/apriltag_filter.cpp
+    src/apriltag/apriltag.cpp
+    src/apriltag/exceptions.cpp
+    src/apriltag/field.cpp
+    src/apriltag/multitag.cpp
+    src/apriltag/select_tag.cpp
+
+    src/camera/camera_calibration.cpp
+    src/camera/camera.cpp
+    src/camera/frame.cpp
+    src/camera/init_cameras.cpp
+
+    src/cameras/gstreamer_capture.cpp
+    src/cameras/opencv_capture.cpp
+    src/cameras/variants.cpp
+    src/cameras/virtual_capture.cpp
+
+    src/math/coordinate_system.cpp
+    src/math/coordinate_transform.cpp
+
+    src/network/nt_entry.cpp
+    src/network/network_tables.cpp
+    src/network/video_stream.cpp
 )
 
 # Get dependencies
@@ -70,6 +75,7 @@ if (CC4H_BUILD_TESTS)
         tests/test_coordinates.cpp
         tests/test.cpp
         tests/test_multitag.cpp
+        tests/test_single_tag.cpp
     )
 
     target_link_libraries(unit_tests PRIVATE Catch2::Catch2WithMain cc4h_vision)
