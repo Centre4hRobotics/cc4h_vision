@@ -16,8 +16,14 @@ private:
     cv::VideoCapture capture;
 
 public:
-    OpenCVCapture(const nlohmann::json& capture_settings);
+    explicit OpenCVCapture(const nlohmann::json& capture_settings);
+    OpenCVCapture(const OpenCVCapture&) noexcept = delete;
+    OpenCVCapture& operator=(const OpenCVCapture&) noexcept = delete;
+    OpenCVCapture(OpenCVCapture&&) noexcept = default;
+    OpenCVCapture& operator=(OpenCVCapture&&) noexcept = default;
     ~OpenCVCapture() noexcept override;
+
+    [[nodiscard]]
     bool color() const noexcept override;
     void get_frame(Frame& target) noexcept override;
 };

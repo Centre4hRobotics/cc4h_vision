@@ -11,13 +11,13 @@ extern "C" {
 apriltag_family_t* cc4h_vision::AprilTagDetector::tag_family =
     tag36h11_create();
 
-cc4h_vision::AprilTagDetector::AprilTagDetector(unsigned int threads) noexcept {
-    detector = apriltag_detector_create();
+cc4h_vision::AprilTagDetector::AprilTagDetector(unsigned int threads) noexcept
+    : detector(apriltag_detector_create()) {
     apriltag_detector_add_family(detector, tag_family);
 
     detector->quad_sigma = 0.5;
     detector->quad_decimate = 1;
-    detector->nthreads = threads;
+    detector->nthreads = static_cast<int>(threads);
 
     detector->qtp.min_cluster_pixels = 5;
     detector->qtp.critical_rad = 0.79;
@@ -35,8 +35,8 @@ std::vector<cc4h_vision::AprilTag> cc4h_vision::AprilTagDetector::detect(
     std::vector<AprilTag> out;
     out.reserve(zarray_size(detections));
 
-    for (unsigned int i = 0; i < zarray_size(detections); i++) {
-        apriltag_detection_t* det;
+    for (int i = 0; i < zarray_size(detections); i++) {
+        apriltag_detection_t* det = nullptr;
 
         zarray_get(detections, i, &det);
 

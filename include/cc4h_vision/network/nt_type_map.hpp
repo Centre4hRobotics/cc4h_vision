@@ -115,8 +115,9 @@ template <>
 struct NTTypeMap<Eigen::Vector3d> {
     static constexpr auto get_topic = &nt::NetworkTable::GetDoubleArrayTopic;
     using NetworkType = std::vector<double>;
-    static constexpr NetworkType encode(const Eigen::Vector3d& v) noexcept {
-        return {v.x(), v.y(), v.z()};
+    static constexpr NetworkType encode(
+        const Eigen::Vector3d& vector) noexcept {
+        return {vector.x(), vector.y(), vector.z()};
     }
     using Publisher = nt::DoubleArrayPublisher;
     using Subscriber = nt::DoubleArraySubscriber;
@@ -126,8 +127,8 @@ template <>
 struct NTTypeMap<Eigen::Quaterniond> {
     static constexpr auto get_topic = &nt::NetworkTable::GetDoubleArrayTopic;
     using NetworkType = std::vector<double>;
-    static NetworkType encode(const Eigen::Quaterniond& q) noexcept {
-        return {q.w(), q.x(), q.y(), q.z()};
+    static NetworkType encode(const Eigen::Quaterniond& quaternion) noexcept {
+        return {quaternion.w(), quaternion.x(), quaternion.y(), quaternion.z()};
     }
     using Publisher = nt::DoubleArrayPublisher;
     using Subscriber = nt::DoubleArraySubscriber;
@@ -137,17 +138,17 @@ template <>
 struct NTTypeMap<Eigen::Isometry3d> {
     static constexpr auto get_topic = &nt::NetworkTable::GetDoubleArrayTopic;
     using NetworkType = std::vector<double>;
-    static NetworkType encode(const Eigen::Isometry3d& i) noexcept {
-        Eigen::Quaterniond q{i.rotation()};
-        q.normalize();
+    static NetworkType encode(const Eigen::Isometry3d& isometry) noexcept {
+        Eigen::Quaterniond quaternion{isometry.rotation()};
+        quaternion.normalize();
 
-        return {i.translation().x(),
-                i.translation().y(),
-                i.translation().z(),
-                q.w(),
-                q.x(),
-                q.y(),
-                q.z()};
+        return {isometry.translation().x(),
+                isometry.translation().y(),
+                isometry.translation().z(),
+                quaternion.w(),
+                quaternion.x(),
+                quaternion.y(),
+                quaternion.z()};
     }
     using Publisher = nt::DoubleArrayPublisher;
     using Subscriber = nt::DoubleArraySubscriber;

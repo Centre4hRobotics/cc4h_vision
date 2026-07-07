@@ -39,5 +39,6 @@ TEST_CASE("Test Single Tag", "[apriltag]") {
 
     INFO("Tag Translation" << tag_derived_pose->translation());
 
-    REQUIRE(tag_derived_pose->isApprox(tag_pose, 1e-8));
+    REQUIRE(
+        tag_derived_pose->isApprox(tag_pose, cc4h_vision::testing::epsilon));
 }

@@ -7,7 +7,7 @@ on:
 
 jobs:
   run-tests:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     env:
       CCACHE_VERSION: v1
       CCACHE_DIR: ~/.ccache

@@ -3,12 +3,9 @@
 
 namespace cc4h_vision {
 
+constexpr double MAX_COLOR = 255;
 struct Color {
-    double r, g, b, a;
-
-    Color(double r, double g, double b) noexcept : r(r), g(g), b(b), a(255) {}
-    Color(double r, double g, double b, double a) noexcept
-        : r(r), g(g), b(b), a(a) {}
+    double red = 0, green = 0, blue = 0, alpha = MAX_COLOR;
 };
 
 }  // namespace cc4h_vision

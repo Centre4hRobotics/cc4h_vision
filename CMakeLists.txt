@@ -9,10 +9,11 @@ add_library(cc4h_vision STATIC)
 
 target_include_directories(cc4h_vision PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_sources(cc4h_vision PRIVATE
+    src/exceptions.cpp
+
     src/apriltag/apriltag_detector.cpp
     src/apriltag/apriltag_filter.cpp
     src/apriltag/apriltag.cpp
-    src/apriltag/exceptions.cpp
     src/apriltag/field.cpp
     src/apriltag/multitag.cpp
     src/apriltag/select_tag.cpp
@@ -39,10 +40,10 @@ target_sources(cc4h_vision PRIVATE
 
 find_package(OpenCV REQUIRED)
 
-add_subdirectory(extern/allwpilib)
-add_subdirectory(extern/json)
-add_subdirectory(extern/apriltag)
-add_subdirectory(extern/eigen)
+add_subdirectory(extern/allwpilib SYSTEM)
+add_subdirectory(extern/json SYSTEM)
+add_subdirectory(extern/apriltag SYSTEM)
+add_subdirectory(extern/eigen SYSTEM)
 
 target_link_libraries(cc4h_vision PUBLIC
     nlohmann_json

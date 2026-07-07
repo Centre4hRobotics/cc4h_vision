@@ -1,5 +1,15 @@
 ---
-Checks: *
-WarningsAsErrors: *
+Checks: >
+    -*,
+    bugprone-*,
+    readability-*,
+    modernize-*,
+    cppcoreguidelines-*,
+    clang-analyzer-*,
+    -modernize-use-trailing-return-type
+WarningsAsErrors: '*'
 SystemHeaders: false
 FormatStyle: 'file'
+
+HeaderFilterRegex: 'cc4h_vision/(include|src|tests|app)/.*'
+ExcludeHeaderFilterRegex: '^.*/extern/.*'

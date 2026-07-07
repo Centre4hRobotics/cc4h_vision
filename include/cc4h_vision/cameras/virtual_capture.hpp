@@ -4,7 +4,7 @@
 #include <string>
 
 #include "cc4h_vision/camera/capture_base.hpp"
-#include "cc4h_vision/camera/resolution.hpp"
+#include "cc4h_vision/camera/frame.hpp"
 #include "nlohmann/json.hpp"
 
 namespace cc4h_vision {
@@ -17,8 +17,15 @@ private:
 public:
     static std::string file;
 
-    VirtualCapture(const nlohmann::json& capture_settings);
+    explicit VirtualCapture(const nlohmann::json& capture_settings);
+    VirtualCapture(const VirtualCapture&) noexcept = delete;
+    VirtualCapture& operator=(const VirtualCapture&) noexcept = delete;
+    VirtualCapture(VirtualCapture&&) noexcept = default;
+    VirtualCapture& operator=(VirtualCapture&&) noexcept = default;
+
     ~VirtualCapture() noexcept override = default;
+
+    [[nodiscard]]
     bool color() const noexcept override;
     void get_frame(Frame& target) noexcept override;
 };

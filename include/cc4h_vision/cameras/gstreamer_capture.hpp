@@ -14,8 +14,14 @@ private:
     cv::VideoCapture capture;
 
 public:
-    GStreamerCapture(const nlohmann::json& capture_settings);
+    explicit GStreamerCapture(const nlohmann::json& capture_settings) noexcept;
+    GStreamerCapture(const GStreamerCapture&) = delete;
+    GStreamerCapture& operator=(const GStreamerCapture&) = delete;
+    GStreamerCapture(GStreamerCapture&&) = default;
+    GStreamerCapture& operator=(GStreamerCapture&&) = default;
     ~GStreamerCapture() noexcept override;
+
+    [[nodiscard]]
     bool color() const noexcept override;
     void get_frame(Frame& target) noexcept override;
 };

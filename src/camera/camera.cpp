@@ -1,5 +1,6 @@
 #include "cc4h_vision/camera/camera.hpp"
 
+#include <Eigen/Geometry>
 #include <variant>
 
 #include "cc4h_vision/cameras/variants.hpp"
@@ -7,13 +8,15 @@
 
 cc4h_vision::Camera::Camera(const cc4h_vision::CameraCalibration& calibration,
                             unsigned int rotation,
-                            const nlohmann::json& capture_settings) noexcept
+                            const nlohmann::json& capture_settings,
+                            Eigen::Isometry3d pose) noexcept
     : calibration(calibration),
       rotate_dist(rotation),
       capture(std::move(get_capture(capture_settings))),
       raw_frame(Frame{color, calibration.resolution}),
       gray_frame(Frame{false, calibration.resolution}),
-      color(std::visit([](const auto& c) { return c.color(); }, capture)) {}
+      color(std::visit([](const auto& c) { return c.color(); }, capture)),
+      pose(std::move(pose)) {}
 
 void cc4h_vision::Camera::update() noexcept {
     std::visit([this](auto& c) { c.get_frame(raw_frame); }, capture);
@@ -59,4 +62,8 @@ void cc4h_vision::Camera::rotate_frame() noexcept {
 const cc4h_vision::CameraCalibration& cc4h_vision::Camera::get_calibration()
     const noexcept {
     return calibration;
+}
+
+const Eigen::Isometry3d& cc4h_vision::Camera::get_pose() const noexcept {
+    return pose;
 }

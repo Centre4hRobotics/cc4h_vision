@@ -1,5 +1,5 @@
-#ifndef APRILTAG_FILTER_HPP
-#define APRILTAG_FILTER_HPP
+#ifndef CC4H_APRILTAG_FILTER_HPP
+#define CC4H_APRILTAG_FILTER_HPP
 
 #include <set>
 
@@ -12,12 +12,24 @@ struct TagFilter {
     std::set<unsigned int> list;
     enum class ListType { ALLOW, DENY } type;
 
+    /**
+     * @brief Constructs a no-op filter.
+     */
     TagFilter() noexcept;
-    TagFilter(const nlohmann::json&) noexcept;
+    /**
+     * Constructs a filter from a JSON config.
+     * @param json The JSON configuration. Must have either the key "allow" or
+     * "deny", which contains a list of unsigned integers.
+     */
+    explicit TagFilter(const nlohmann::json& json) noexcept;
 
-    void operator()(std::vector<AprilTag>&) const noexcept;
+    /**
+     * @brief Applies the filter in place.
+     * @param tags The list of tags to apply the filter to, in place.
+     */
+    void operator()(std::vector<AprilTag>& tags) const noexcept;
 };
 
 }  // namespace cc4h_vision
 
-#endif  // APRILTAG_FILTER_HPP
+#endif  // CC4H_APRILTAG_FILTER_HPP

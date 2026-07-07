@@ -13,16 +13,26 @@ class CoordinateTransform {
     Eigen::Matrix3d C;
 
 public:
-    Eigen::Vector3d apply(const Eigen::Vector3d& v) const noexcept;
-    cv::Point3d apply(const cv::Point3d& v) const noexcept;
-    cv::Vec3d apply(const cv::Vec3d& v) const noexcept;
-    Eigen::Quaterniond apply(const Eigen::Quaterniond& v) const noexcept;
-    Eigen::Matrix3d apply(const Eigen::Matrix3d& v) const noexcept;
-    cv::Matx33d apply(const cv::Matx33d& v) const noexcept;
-    Eigen::Isometry3d apply(const Eigen::Isometry3d& v) const noexcept;
+    [[nodiscard]]
+    Eigen::Vector3d apply(const Eigen::Vector3d& vector) const noexcept;
+    [[nodiscard]]
+    cv::Point3d apply(const cv::Point3d& point) const noexcept;
+    [[nodiscard]]
+    cv::Vec3d apply(const cv::Vec3d& vector) const noexcept;
+    [[nodiscard]]
+    Eigen::Quaterniond apply(
+        const Eigen::Quaterniond& quaternion) const noexcept;
+    [[nodiscard]]
+    Eigen::Matrix3d apply(const Eigen::Matrix3d& matrix) const noexcept;
+    [[nodiscard]]
+    cv::Matx33d apply(const cv::Matx33d& matrix) const noexcept;
+    [[nodiscard]]
+    Eigen::Isometry3d apply(const Eigen::Isometry3d& isometry) const noexcept;
 
-    static CoordinateTransform between(const CoordinateSystem& from,
-                                       const CoordinateSystem& to) noexcept;
+    [[nodiscard]]
+    static auto between(const CoordinateSystem& from,
+                        const CoordinateSystem& to) noexcept
+        -> CoordinateTransform;
 };
 
 }  // namespace cc4h_vision

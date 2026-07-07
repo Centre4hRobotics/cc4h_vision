@@ -1,8 +1,7 @@
-#ifndef EXCEPTIONS_HPP
-#define EXCEPTIONS_HPP
+#ifndef CC4H_EXCEPTIONS_HPP
+#define CC4H_EXCEPTIONS_HPP
 
 #include <ostream>
-#include <string>
 
 namespace cc4h_vision {
 
@@ -13,9 +12,9 @@ enum class PoseEstimationException {
     JUMP_TOO_LARGE
 };
 
-std::ostream& operator<<(std::ostream& os,
+std::ostream& operator<<(std::ostream& ostream,
                          PoseEstimationException exception) noexcept;
 
 }  // namespace cc4h_vision
 
-#endif  // EXCEPTIONS_HPP
+#endif  // CC4H_EXCEPTIONS_HPP

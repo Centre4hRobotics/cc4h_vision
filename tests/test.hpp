@@ -17,6 +17,8 @@ cc4h_vision::AprilTag mock_tag(const Eigen::Isometry3d& tag_pose,
                                const cc4h_vision::Camera& camera,
                                unsigned int tag_id = 1);
 
+constexpr double epsilon = 1e-8;
+
 }  // namespace cc4h_vision::testing
 
 #endif  // TEST_HPP

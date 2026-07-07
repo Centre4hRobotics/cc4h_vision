@@ -6,7 +6,7 @@
 
 #include "cc4h_vision/apriltag/apriltag.hpp"
 
-cc4h_vision::TagFilter::TagFilter() noexcept : type(ListType::DENY), list() {}
+cc4h_vision::TagFilter::TagFilter() noexcept : type(ListType::DENY) {}
 cc4h_vision::TagFilter::TagFilter(const nlohmann::json& json) noexcept {
     if (json.contains("allow") && json["allow"].is_array()) {
         type = ListType::ALLOW;
@@ -23,10 +23,12 @@ cc4h_vision::TagFilter::TagFilter(const nlohmann::json& json) noexcept {
 void cc4h_vision::TagFilter::operator()(
     std::vector<cc4h_vision::AprilTag>& tags) const noexcept {
     if (type == ListType::ALLOW) {
-        std::erase_if(
-            tags, [this](const auto& tag) { return !list.contains(tag.id); });
+        std::erase_if(tags, [this](const auto& tag) -> bool {
+            return !list.contains(tag.id);
+        });
     } else /*if (type == ListType::DENY)*/ {
-        std::erase_if(
-            tags, [this](const auto& tag) { return list.contains(tag.id); });
+        std::erase_if(tags, [this](const auto& tag) -> bool {
+            return list.contains(tag.id);
+        });
     }
 }

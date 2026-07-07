@@ -14,33 +14,35 @@ struct NTEntry {
     using DataTypes = TableDataTypes;
     using PubTypes = PubLookup<DataTypes>::type;
     using SubTypes = SubLookup<DataTypes>::type;
-    // static_assert(all_types_impl<DataTypes>::v,
-    //               "Not all Network Table DataTypes are implemented!");
+    static_assert(all_types_impl<DataTypes>::requirements,
+                  "Not all Network Table DataTypes are fully implemented!");
 
-    std::string key = "";
+    std::string key;
     bool initialized_pub = false;
     PubTypes publisher;
     bool initialized_sub = false;
     SubTypes subscriber;
     std::shared_ptr<nt::NetworkTable> table;
 
-    NTEntry(std::string key, std::shared_ptr<nt::NetworkTable>) noexcept;
-    void operator=(const DataTypes& data);
-    void set(const DataTypes& data);
+    NTEntry(std::string_view key, std::shared_ptr<nt::NetworkTable>) noexcept;
+    NTEntry& operator=(const DataTypes& data) noexcept;
+    NTEntry& set(const DataTypes& data) noexcept;
     template <typename T>
         requires variant_contains_v<T, DataTypes>
+    [[nodiscard]]
     operator T() const {
         return get<T>();
     }
     template <typename T>
         requires variant_contains_v<T, DataTypes>
+    [[nodiscard]]
     T get() const {
         if (!initialized_sub) {
             subscriber =
                 (table.get()->*NTTypeMap<T>::get_topic)(key).Subscribe();
         }
-        return std::visit([](auto& subscriber) { return subscriber.Get(); },
-                          subscriber);
+        return std::visit(
+            [](auto& subscriber) -> T { return subscriber.Get(); }, subscriber);
     }
 };
 }  // namespace cc4h_vision

@@ -7,7 +7,7 @@
 #include "opencv2/videoio.hpp"
 
 cc4h_vision::GStreamerCapture::GStreamerCapture(
-    const nlohmann::json& capture_settings) {
+    const nlohmann::json& capture_settings) noexcept {
     std::string cap_str = std::format(
         "{} {} ! video/x-raw, width={}, height={} ! videoconvert ! "
         "video/x-raw, format=BGR ! appsink drop=true",

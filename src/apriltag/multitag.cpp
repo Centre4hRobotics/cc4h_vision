@@ -11,18 +11,21 @@
 #include "Eigen/Core"
 #include "Eigen/Geometry"
 #include "cc4h_vision/apriltag/apriltag.hpp"
-#include "cc4h_vision/apriltag/exceptions.hpp"
 #include "cc4h_vision/camera/camera.hpp"
+#include "cc4h_vision/camera/camera_calibration.hpp"
+#include "cc4h_vision/exceptions.hpp"
 #include "cc4h_vision/math/coordinate_system.hpp"
 #include "cc4h_vision/math/coordinate_transform.hpp"
 
 cc4h_vision::MultiTagPoseEstimator::MultiTagPoseEstimator(
     const cc4h_vision::Camera& camera) noexcept
-    : old_pose(std::nullopt), camera(camera) {}
+    : old_pose(std::nullopt),
+      camera_calibration(camera.get_calibration()),
+      camera_pose(camera.get_pose()) {}
 
-std::expected<Eigen::Isometry3d, cc4h_vision::PoseEstimationException>
-cc4h_vision::MultiTagPoseEstimator::operator()(
-    const std::vector<cc4h_vision::AprilTag>& tags) noexcept {
+auto cc4h_vision::MultiTagPoseEstimator::operator()(
+    const std::vector<cc4h_vision::AprilTag>& tags) noexcept
+    -> std::expected<Eigen::Isometry3d, cc4h_vision::PoseEstimationException> {
     if (tags.size() < 2) {
         return std::unexpected{
             cc4h_vision::PoseEstimationException::NOT_ENOUGH_TAGS};
@@ -54,9 +57,10 @@ cc4h_vision::MultiTagPoseEstimator::operator()(
                 cc4h_vision::CoordinateSystem::EDN);
 
         for (int i = 0; i < 4; i++) {
-            image_points.emplace_back(tag.corners[i].x(), tag.corners[i].y());
+            image_points.emplace_back(tag.corners.at(i).x(),
+                                      tag.corners.at(i).y());
             Eigen::Vector3d edn_world_point =
-                nwu_to_edn.apply(corner_positions[i]);
+                nwu_to_edn.apply(corner_positions.at(i));
             world_points.emplace_back(edn_world_point.x(), edn_world_point.y(),
                                       edn_world_point.z());
         }
@@ -67,11 +71,13 @@ cc4h_vision::MultiTagPoseEstimator::operator()(
             cc4h_vision::PoseEstimationException::NOT_ENOUGH_TAGS};
     }
 
-    cv::Vec3d rvec, tvec;
+    cv::Vec3d rvec;
+    cv::Vec3d tvec;
+
     try {
         bool ret = cv::solvePnP(world_points, image_points,
-                                camera.get_calibration().intrinsic,
-                                camera.get_calibration().distortion, rvec, tvec,
+                                camera_calibration.intrinsic,
+                                camera_calibration.distortion, rvec, tvec,
                                 false, cv::SOLVEPNP_EPNP);
 
         if (!ret) {
@@ -80,9 +86,9 @@ cc4h_vision::MultiTagPoseEstimator::operator()(
         }
 
         ret = cv::solvePnP(world_points, image_points,
-                           camera.get_calibration().intrinsic,
-                           camera.get_calibration().distortion, rvec, tvec,
-                           true, cv::SOLVEPNP_ITERATIVE);
+                           camera_calibration.intrinsic,
+                           camera_calibration.distortion, rvec, tvec, true,
+                           cv::SOLVEPNP_ITERATIVE);
 
         if (!ret) {
             return std::unexpected(
@@ -96,15 +102,15 @@ cc4h_vision::MultiTagPoseEstimator::operator()(
     cv::Matx33d new_rotation;
     cv::Rodrigues(rvec, new_rotation);
 
-    Eigen::Vector3d t;
-    Eigen::Matrix3d R;
+    Eigen::Vector3d translation;
+    Eigen::Matrix3d rotation;
 
-    cv::cv2eigen(new_rotation, R);
-    cv::cv2eigen(tvec, t);
+    cv::cv2eigen(new_rotation, rotation);
+    cv::cv2eigen(tvec, translation);
 
     Eigen::Isometry3d pose = Eigen::Isometry3d::Identity();
-    pose.linear() = R.transpose();
-    pose.translation() = -R.transpose() * t;
+    pose.linear() = rotation.transpose();
+    pose.translation() = -rotation.transpose() * translation;
 
     static const cc4h_vision::CoordinateTransform edn_to_nwu =
         cc4h_vision::CoordinateTransform::between(

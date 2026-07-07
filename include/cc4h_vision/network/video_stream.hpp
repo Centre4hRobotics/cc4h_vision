@@ -4,7 +4,6 @@
 #include <opencv2/core/mat.hpp>
 
 #include "cc4h_vision/camera/frame.hpp"
-#include "cc4h_vision/camera/resolution.hpp"
 #include "cscore_cv.h"
 
 namespace cc4h_vision {

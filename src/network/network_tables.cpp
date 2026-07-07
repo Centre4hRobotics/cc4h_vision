@@ -19,7 +19,8 @@ cc4h_vision::NetworkTables::NetworkTables(unsigned int team_number,
     table = inst.GetTable(table_name);
 }
 
-cc4h_vision::NTEntry& cc4h_vision::NetworkTables::operator[](std::string key) {
+cc4h_vision::NTEntry& cc4h_vision::NetworkTables::operator[](
+    std::string key) noexcept {
     auto [it, _] = entries.try_emplace(key, key, table);
     return it->second;
 }

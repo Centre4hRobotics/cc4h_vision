@@ -17,7 +17,8 @@ class NetworkTables {
 public:
     NetworkTables(unsigned int team_number, std::string table_name,
                   bool server_host, std::string uniqueness = "") noexcept;
-    NTEntry& operator[](std::string);
+    [[nodiscard]]
+    NTEntry& operator[](std::string key) noexcept;
 };
 
 }  // namespace cc4h_vision

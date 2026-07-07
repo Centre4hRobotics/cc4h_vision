@@ -7,6 +7,7 @@
 #include "catch2/generators/catch_generators.hpp"
 #include "cc4h_vision/math/coordinate_system.hpp"
 #include "cc4h_vision/math/coordinate_transform.hpp"
+#include "test.hpp"
 
 TEST_CASE("Test Coordinate Conversion on Vectors", "[math]") {
     // clang-format off
@@ -49,7 +50,5 @@ TEST_CASE("Test Coordinate Conversion on Quaternions", "[math]") {
     INFO("Transformed Quaternion: " << applied);
     INFO("Expected Quaternion: " << expected);
 
-    double d = applied.dot(expected);
-
-    REQUIRE(d == Catch::Approx(expected.squaredNorm()));
+    REQUIRE(applied.isApprox(expected, cc4h_vision::testing::epsilon));
 }

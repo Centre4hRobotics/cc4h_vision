@@ -5,7 +5,6 @@
 
 #include "cameraserver/CameraServer.h"
 #include "cc4h_vision/camera/frame.hpp"
-#include "cc4h_vision/camera/resolution.hpp"
 
 cc4h_vision::VideoStream::VideoStream(const std::string& stream_name,
                                       Resolution resolution) noexcept

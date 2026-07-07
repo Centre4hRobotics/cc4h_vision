@@ -16,9 +16,11 @@ enum class SelectAlgorithm {
     SPECIFIC_ID
 };
 
-std::vector<cc4h_vision::AprilTag>::iterator select_tag(
-    std::vector<cc4h_vision::AprilTag>& tags, SelectAlgorithm algorithm,
-    const cc4h_vision::Camera& camera, unsigned int id = 0);
+[[nodiscard]] auto select_tag(std::vector<cc4h_vision::AprilTag>& tags,
+                              SelectAlgorithm algorithm,
+                              const cc4h_vision::Camera& camera,
+                              unsigned int id = 0)
+    -> std::vector<cc4h_vision::AprilTag>::iterator;
 
 }  // namespace cc4h_vision
 

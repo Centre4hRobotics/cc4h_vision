@@ -16,10 +16,9 @@
 
 #include "Eigen/Core"
 #include "Eigen/Geometry"
-#include "cc4h_vision/apriltag/exceptions.hpp"
-#include "cc4h_vision/camera/camera.hpp"
 #include "cc4h_vision/camera/camera_calibration.hpp"
 #include "cc4h_vision/camera/colors.hpp"
+#include "cc4h_vision/exceptions.hpp"
 #include "cc4h_vision/math/coordinate_system.hpp"
 #include "cc4h_vision/math/coordinate_transform.hpp"
 
@@ -27,7 +26,7 @@ extern "C" {
 #include "apriltag.h"
 }
 
-cc4h_vision::AprilTag::AprilTag(apriltag_detection_t* det) noexcept
+cc4h_vision::AprilTag::AprilTag(const apriltag_detection_t* det) noexcept
     : id(det->id), global_pose(std::nullopt), camera_to_tag(std::nullopt) {
     corners = {Eigen::Vector2d{det->p[0][0], det->p[0][1]},
                Eigen::Vector2d{det->p[1][0], det->p[1][1]},
@@ -36,15 +35,15 @@ cc4h_vision::AprilTag::AprilTag(apriltag_detection_t* det) noexcept
     center = {det->c[0], det->c[1]};
 }
 
-void cc4h_vision::AprilTag::draw(cc4h_vision::Frame& image,
+void cc4h_vision::AprilTag::draw(cc4h_vision::Frame& frame,
                                  const Color& color) const noexcept {
     for (int i = 0; i < 4; i++) {
-        cv::line(image.data,
-                 {static_cast<int>(corners[i].x()),
-                  static_cast<int>(corners[i].y())},
-                 {static_cast<int>(corners[i == 3 ? 0 : i + 1].x()),
-                  static_cast<int>(corners[i == 3 ? 0 : i + 1].y())},
-                 {color.b, color.g, color.r, color.a});
+        cv::line(frame.data,
+                 {static_cast<int>(corners.at(i).x()),
+                  static_cast<int>(corners.at(i).y())},
+                 {static_cast<int>(corners.at(i == 3 ? 0 : i + 1).x()),
+                  static_cast<int>(corners.at(i == 3 ? 0 : i + 1).y())},
+                 {color.blue, color.green, color.red, color.alpha});
     }
 }
 
@@ -71,15 +70,17 @@ cc4h_vision::AprilTag::calculate_camera_to_tag(
         nwu_to_edn.apply(cv::Point3d{0.0, -half_tag, +half_tag}),
     };
 
-    cv::Vec3d rvec, tvec;
+    cv::Vec3d rvec;
+    cv::Vec3d tvec;
     try {
-        std::vector<cv::Vec3d> rvecs, tvecs;
+        std::vector<cv::Vec3d> rvecs;
+        std::vector<cv::Vec3d> tvecs;
 
-        bool ret = cv::solvePnPGeneric(
+        int poses = cv::solvePnPGeneric(
             corner_positions, distorted_corners, calibration.intrinsic,
             calibration.distortion, rvecs, tvecs, false, cv::SOLVEPNP_IPPE);
 
-        if (!ret) {
+        if (poses != 2) {
             return std::unexpected(
                 cc4h_vision::PoseEstimationException::SOLVEPNP_FAILED);
         }
@@ -94,9 +95,9 @@ cc4h_vision::AprilTag::calculate_camera_to_tag(
             tvec = tvecs[0];
         }
 
-        ret = cv::solvePnP(corner_positions, distorted_corners,
-                           calibration.intrinsic, calibration.distortion, rvec,
-                           tvec, true, cv::SOLVEPNP_ITERATIVE);
+        bool ret = cv::solvePnP(corner_positions, distorted_corners,
+                                calibration.intrinsic, calibration.distortion,
+                                rvec, tvec, true, cv::SOLVEPNP_ITERATIVE);
 
         if (!ret) {
             return std::unexpected(

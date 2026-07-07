@@ -21,7 +21,7 @@ template <typename T, typename... Ts>
 struct unique_variant<std::variant<T, Ts...>> {
 private:
     // Deduplicate the rest first
-    using rest = typename unique_variant<std::variant<Ts...>>::type;
+    using rest = unique_variant<std::variant<Ts...>>::type;
 
     // Check if T already exists in rest
     template <typename U, typename V>
@@ -43,27 +43,27 @@ private:
     };
 
 public:
-    using type = typename prepend_unique<T, rest>::type;
+    using type = prepend_unique<T, rest>::type;
 };
 
 template <typename T>
-using pub_t = typename NTTypeMap<T>::Publisher;
+using pub_t = NTTypeMap<T>::Publisher;
 template <typename T>
-using sub_t = typename NTTypeMap<T>::Subscriber;
+using sub_t = NTTypeMap<T>::Subscriber;
 
 template <typename Variant>
 struct PubLookup;
 
 template <typename... Ts>
 struct PubLookup<std::variant<Ts...>> {
-    using type = typename unique_variant<std::variant<pub_t<Ts>...>>::type;
+    using type = unique_variant<std::variant<pub_t<Ts>...>>::type;
 };
 template <typename Variant>
 struct SubLookup;
 
 template <typename... Ts>
 struct SubLookup<std::variant<Ts...>> {
-    using type = typename unique_variant<std::variant<sub_t<Ts>...>>::type;
+    using type = unique_variant<std::variant<sub_t<Ts>...>>::type;
 };
 
 template <typename Variant>
@@ -71,9 +71,10 @@ struct all_types_impl;
 
 template <typename... Ts>
 struct all_types_impl<std::variant<Ts...>> {
-    static constexpr bool v = (requires { NTTypeMap<Ts>::get_topic; } && ...) &&
-                              (requires { NTTypeMap<Ts>::Publisher; } && ...) &&
-                              (requires { NTTypeMap<Ts>::Subscriber; } && ...);
+    static constexpr bool requirements =
+        (requires { NTTypeMap<Ts>::get_topic; } && ...) &&
+        (requires { typename NTTypeMap<Ts>::Publisher; } && ...) &&
+        (requires { typename NTTypeMap<Ts>::Subscriber; } && ...);
 };
 
 template <typename T>

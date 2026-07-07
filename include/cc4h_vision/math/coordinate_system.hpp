@@ -8,7 +8,6 @@
 #include <opencv2/core/quaternion.hpp>
 
 #include "Eigen/Core"
-#include "Eigen/Geometry"
 
 namespace cc4h_vision {
 
@@ -20,7 +19,7 @@ private:
      * The transformation from the given coordinate system to the North-West-Up
      * (NWU) coordinate system
      */
-    const Eigen::Matrix3d basis;
+    Eigen::Matrix3d basis;
     friend CoordinateTransform;
 
 public:

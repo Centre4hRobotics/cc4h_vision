@@ -32,7 +32,7 @@ std::vector<cc4h_vision::AprilTag>::iterator cc4h_vision::select_tag(
                 tags, {}, [&camera](const auto& tag) {
                     return std::abs(
                         tag.center.x() -
-                        (camera.get_calibration().resolution.width / 2));
+                        (camera.get_calibration().resolution.width / 2.0));
                 });
             break;
         case cc4h_vision::SelectAlgorithm::MOST_CENTERED_Y:
@@ -40,7 +40,7 @@ std::vector<cc4h_vision::AprilTag>::iterator cc4h_vision::select_tag(
                 tags, {}, [&camera](const auto& tag) {
                     return std::abs(
                         tag.center.y() -
-                        (camera.get_calibration().resolution.height / 2));
+                        (camera.get_calibration().resolution.height / 2.0));
                 });
             break;
         case cc4h_vision::SelectAlgorithm::SPECIFIC_ID:

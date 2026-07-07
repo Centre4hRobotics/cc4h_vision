@@ -35,5 +35,5 @@ TEST_CASE("Test Multi-Tag Pose Estimation", "[apriltag][opencv]") {
 
     Eigen::Isometry3d pose = pose_opt.value();
 
-    REQUIRE(pose.isApprox(cam.pose, 1e-8));
+    REQUIRE(pose.isApprox(cam.get_pose(), cc4h_vision::testing::epsilon));
 }

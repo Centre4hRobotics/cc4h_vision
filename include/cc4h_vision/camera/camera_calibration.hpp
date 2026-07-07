@@ -6,7 +6,7 @@
 #include <opencv2/core/mat.hpp>
 #include <opencv2/core/matx.hpp>
 
-#include "cc4h_vision/camera/resolution.hpp"
+#include "cc4h_vision/camera/frame.hpp"
 #include "nlohmann/json.hpp"
 
 namespace cc4h_vision {
@@ -28,13 +28,9 @@ struct CameraCalibration {
     unsigned int rotation;
 
     /**
-     * Constructs an ideal camera's calibration with no distortion
-     */
-    CameraCalibration() noexcept;
-    /**
      * Constructs a camera's calibration from a JSON profile
      */
-    CameraCalibration(const nlohmann::json& camera_profile) noexcept;
+    explicit CameraCalibration(const nlohmann::json& camera_profile) noexcept;
 };
 
 }  // namespace cc4h_vision

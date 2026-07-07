@@ -7,6 +7,7 @@
 #include "cc4h_vision/camera/camera.hpp"
 namespace cc4h_vision {
 
+[[nodiscard]]
 std::vector<Camera> initialize_cameras(const std::string& settings,
                                        const std::string& calibration);
 

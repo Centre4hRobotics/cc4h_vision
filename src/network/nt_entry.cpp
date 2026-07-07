@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <memory>
 #include <type_traits>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -10,21 +11,24 @@
 #include "cc4h_vision/network/nt_type_map.hpp"
 #include "networktables/NetworkTable.h"
 
-cc4h_vision::NTEntry::NTEntry(std::string key,
+cc4h_vision::NTEntry::NTEntry(std::string_view key,
                               std::shared_ptr<nt::NetworkTable> table) noexcept
-    : key(key), table(table) {}
+    : key(key), table(std::move(table)) {}
 
-void cc4h_vision::NTEntry::operator=(
-    const cc4h_vision::NTEntry::DataTypes& data) {
-    set(data);
+cc4h_vision::NTEntry& cc4h_vision::NTEntry::operator=(
+    const cc4h_vision::NTEntry::DataTypes& data) noexcept {
+    (void)set(data);
+
+    return *this;
 }
 
-void cc4h_vision::NTEntry::set(const cc4h_vision::NTEntry::DataTypes& data) {
+cc4h_vision::NTEntry& cc4h_vision::NTEntry::set(
+    const cc4h_vision::NTEntry::DataTypes& data) noexcept {
     if (!initialized_pub) {
         // get type
         std::visit(
-            [this](const auto& v) {
-                using CurrentType = std::decay_t<decltype(v)>;
+            [this](const auto& data) {
+                using CurrentType = std::decay_t<decltype(data)>;
                 if constexpr (std::is_same_v<CurrentType,
                                              std::vector<std::byte>>) {
                     publisher =
@@ -58,4 +62,6 @@ void cc4h_vision::NTEntry::set(const cc4h_vision::NTEntry::DataTypes& data) {
             }
         },
         publisher, data);
+
+    return *this;
 }

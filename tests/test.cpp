@@ -51,8 +51,7 @@ cc4h_vision::Camera cc4h_vision::testing::mock_camera(
         nlohmann::json::parse(calibration_settings);
     cc4h_vision::CameraCalibration calibration{calibration_json};
 
-    cc4h_vision::Camera cam{calibration, 0, capture_json};
-    cam.pose = pose;
+    cc4h_vision::Camera cam{calibration, 0, capture_json, pose};
 
     return cam;
 }
@@ -62,7 +61,7 @@ cc4h_vision::AprilTag cc4h_vision::testing::mock_tag(
     unsigned int tag_id) {
     apriltag_detection_t det;
 
-    det.id = tag_id;
+    det.id = static_cast<int>(tag_id);
 
     const double half_tag = 0.1651 / 2;
     std::array<Eigen::Vector3d, 4> world_corners = {
@@ -76,12 +75,13 @@ cc4h_vision::AprilTag cc4h_vision::testing::mock_tag(
 
     Eigen::Vector2d center{0, 0};
     for (int i = 0; i < 4; i++) {
-        Eigen::Vector2d corner = world_to_cam_point(world_corners[i], camera);
+        Eigen::Vector2d corner =
+            world_to_cam_point(world_corners.at(i), camera);
 
         det.p[i][0] = corner.x();
         det.p[i][1] = corner.y();
 
-        image_corners[i] = {corner.x(), corner.y()};
+        image_corners.at(i) = {corner.x(), corner.y()};
 
         center += corner;
     }
@@ -115,7 +115,7 @@ Eigen::Vector2d cc4h_vision::testing::world_to_cam_point(
             cc4h_vision::CoordinateSystem::NWU,
             cc4h_vision::CoordinateSystem::EDN);
 
-    Eigen::Vector3d point_in_cam = camera.pose.inverse() * point;
+    Eigen::Vector3d point_in_cam = camera.get_pose().inverse() * point;
 
     Eigen::Vector3d edn_point = nwu_to_edn.apply(point_in_cam);
 

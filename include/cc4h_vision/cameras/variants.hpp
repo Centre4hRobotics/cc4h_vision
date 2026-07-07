@@ -10,7 +10,9 @@ namespace cc4h_vision {
 
 using CaptureVariant =
     std::variant<OpenCVCapture, GStreamerCapture, VirtualCapture>;
-CaptureVariant get_capture(const nlohmann::json& j);
+
+[[nodiscard]]
+CaptureVariant get_capture(const nlohmann::json& json) noexcept;
 
 }  // namespace cc4h_vision
 
