@@ -13,7 +13,7 @@ int main() {
 
     cc4h_vision::AprilTagDetector detector{4};
     cc4h_vision::TagFilter filter{};
-    cc4h_vision::MultiTagPoseEstimator multitag{cameras[0]};
+    cc4h_vision::MultiTagPoseEstimator multitag{cameras[0].get_calibration()};
 
     cc4h_vision::NetworkTables table{4027, "vision", true};
     cc4h_vision::VideoStream stream{"Video",
@@ -40,7 +40,7 @@ int main() {
             tags, cc4h_vision::SelectAlgorithm::MOST_CENTERED_X, cameras[0]);
 
         for (const auto& tag : tags) {
-            tag.draw(raw_image, {0, 255, 255});
+            tag.draw(raw_image, cc4h_vision::Color::CYAN);
         }
 
         // pass tags into multitag

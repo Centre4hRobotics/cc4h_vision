@@ -35,7 +35,7 @@ public:
      * be right-side-up.
      * @param capture_settings A pointer to the capture used by this camera.
      */
-    Camera(const CameraCalibration& calibration, unsigned int rotation,
+    Camera(CameraCalibration calibration, unsigned int rotation,
            const nlohmann::json& capture_settings,
            Eigen::Isometry3d pose = Eigen::Isometry3d::Identity()) noexcept;
 

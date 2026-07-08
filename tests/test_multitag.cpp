@@ -27,7 +27,7 @@ TEST_CASE("Test Multi-Tag Pose Estimation", "[apriltag][opencv]") {
         tags.push_back(cc4h_vision::testing::mock_tag(params[i], cam, i + 1));
     }
 
-    cc4h_vision::MultiTagPoseEstimator estimator{cam};
+    cc4h_vision::MultiTagPoseEstimator estimator{cam.get_calibration()};
 
     auto pose_opt = estimator(tags);
 

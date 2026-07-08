@@ -7,13 +7,14 @@
 
 #include "nlohmann/json.hpp"
 
-std::string cc4h_vision::VirtualCapture::file{""};
+std::string cc4h_vision::VirtualCapture::file{};
 
 cc4h_vision::VirtualCapture::VirtualCapture(
     const nlohmann::json& capture_settings) {
-    in_color = capture_settings["color"].get<bool>();
-    resolution = {capture_settings["resolution"]["x"].get<int>(),
-                  capture_settings["resolution"]["y"].get<int>()};
+    in_color = capture_settings.value("color", false);
+    resolution = {
+        .width = capture_settings.value("/resolution/x"_json_pointer, 640),
+        .height = capture_settings.value("/resolution/y"_json_pointer, 480)};
 }
 
 bool cc4h_vision::VirtualCapture::color() const noexcept { return in_color; }

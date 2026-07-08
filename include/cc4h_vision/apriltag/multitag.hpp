@@ -21,7 +21,7 @@ public:
      * @param camera_calibration The calibration of the camera used to generate
      * the AprilTags given.
      */
-    MultiTagPoseEstimator(const CameraCalibration& camera_calibration) noexcept;
+    MultiTagPoseEstimator(CameraCalibration camera_calibration) noexcept;
 
     /**
      * @brief Estimates the pose of the camera in the world from a given list of

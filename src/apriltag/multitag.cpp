@@ -18,13 +18,11 @@
 #include "cc4h_vision/math/coordinate_transform.hpp"
 
 cc4h_vision::MultiTagPoseEstimator::MultiTagPoseEstimator(
-    const cc4h_vision::Camera& camera) noexcept
-    : old_pose(std::nullopt),
-      camera_calibration(camera.get_calibration()),
-      camera_pose(camera.get_pose()) {}
+    cc4h_vision::CameraCalibration camera_calibration) noexcept
+    : camera_calibration(std::move(camera_calibration)) {}
 
 auto cc4h_vision::MultiTagPoseEstimator::operator()(
-    const std::vector<cc4h_vision::AprilTag>& tags) noexcept
+    const std::vector<cc4h_vision::AprilTag>& tags) const noexcept
     -> std::expected<Eigen::Isometry3d, cc4h_vision::PoseEstimationException> {
     if (tags.size() < 2) {
         return std::unexpected{
@@ -128,8 +126,8 @@ auto cc4h_vision::MultiTagPoseEstimator::operator()(
                 cc4h_vision::MultiTagException::JUMP_TOO_LARGE};
         }
     }
+    old_pose = pose;
     */
 
-    old_pose = pose;
     return pose;
 }

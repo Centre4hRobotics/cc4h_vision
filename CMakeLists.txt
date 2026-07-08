@@ -59,10 +59,17 @@ target_link_libraries(cc4h_vision PUBLIC ${OpenCV_LIBS})
 
 # Examples
 if (CC4H_BUILD_APPS)
+
+    find_package(OpenCV REQUIRED COMPONENTS objdetect calib3d)
+
     add_executable(single app/single.cpp)
+    add_executable(calibrate app/calibrate.cpp)
     add_executable(testing app/testing.cpp)
+
     target_link_libraries(single PRIVATE cc4h_vision)
+    target_link_libraries(calibrate PRIVATE cc4h_vision ${OpenCV_LIBS})
     target_link_libraries(testing PRIVATE cc4h_vision)
+
 endif()
 
 # Tests

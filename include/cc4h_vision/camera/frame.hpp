@@ -21,6 +21,7 @@ struct Resolution {
  */
 struct Frame {
     cv::Mat data;
+    Resolution resolution;
     Frame(bool color, Resolution resolution) noexcept;
 };
 

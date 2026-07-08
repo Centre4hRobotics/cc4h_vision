@@ -1,9 +1,16 @@
 #include "cc4h_vision/camera/camera_calibration.hpp"
 
+#include <opencv2/core/hal/interface.h>
+
 #include <opencv2/core/matx.hpp>
 #include <vector>
 
 #include "nlohmann/json.hpp"
+
+cc4h_vision::CameraCalibration::CameraCalibration() noexcept
+    : rotation(0),
+      intrinsic(cv::Matx33d::eye()),
+      distortion(cv::Mat::zeros(1, 5, CV_64F)) {}
 
 cc4h_vision::CameraCalibration::CameraCalibration(
     const nlohmann::json& camera_profile) noexcept {

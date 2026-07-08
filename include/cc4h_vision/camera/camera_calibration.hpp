@@ -28,6 +28,10 @@ struct CameraCalibration {
     unsigned int rotation;
 
     /**
+     * Constructs a "perfect" camera.
+     */
+    CameraCalibration() noexcept;
+    /**
      * Constructs a camera's calibration from a JSON profile
      */
     explicit CameraCalibration(const nlohmann::json& camera_profile) noexcept;

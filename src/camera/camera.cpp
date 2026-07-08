@@ -6,20 +6,22 @@
 #include "cc4h_vision/cameras/variants.hpp"
 #include "nlohmann/json.hpp"
 
-cc4h_vision::Camera::Camera(const cc4h_vision::CameraCalibration& calibration,
+cc4h_vision::Camera::Camera(cc4h_vision::CameraCalibration calibration,
                             unsigned int rotation,
                             const nlohmann::json& capture_settings,
                             Eigen::Isometry3d pose) noexcept
-    : calibration(calibration),
+    : calibration(std::move(calibration)),
       rotate_dist(rotation),
       capture(std::move(get_capture(capture_settings))),
       raw_frame(Frame{color, calibration.resolution}),
       gray_frame(Frame{false, calibration.resolution}),
-      color(std::visit([](const auto& c) { return c.color(); }, capture)),
+      color(std::visit([](const auto& capture) { return capture.color(); },
+                       capture)),
       pose(std::move(pose)) {}
 
 void cc4h_vision::Camera::update() noexcept {
-    std::visit([this](auto& c) { c.get_frame(raw_frame); }, capture);
+    std::visit([this](auto& capture) { capture.get_frame(raw_frame); },
+               capture);
     if (!raw_frame.data.empty()) {
         cv::cvtColor(raw_frame.data, gray_frame.data, cv::COLOR_RGB2GRAY);
     }

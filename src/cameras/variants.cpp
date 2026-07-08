@@ -12,7 +12,7 @@ using ConstructorFn =
     std::function<cc4h_vision::CaptureVariant(const nlohmann::json&)>;
 template <typename T>
 ConstructorFn gen_func() noexcept {
-    return [](const nlohmann::json& j) { return T{j}; };
+    return [](const nlohmann::json& json) { return T{json}; };
 }
 
 cc4h_vision::CaptureVariant cc4h_vision::get_capture(
@@ -24,5 +24,5 @@ cc4h_vision::CaptureVariant cc4h_vision::get_capture(
         {"virtual", gen_func<VirtualCapture>()}
     };
     // clang-format on
-    return map.at(json["type"].get<std::string_view>())(json);
+    return map.at(json.value("type", "opencv"))(json);
 }
