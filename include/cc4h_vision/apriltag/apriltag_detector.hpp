@@ -7,7 +7,7 @@
 #include "cc4h_vision/camera/frame.hpp"
 
 extern "C" {
-#include "apriltag.h"
+#include "apriltag/apriltag.h"
 }
 
 namespace cc4h_vision {

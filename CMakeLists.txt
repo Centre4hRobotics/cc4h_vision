@@ -3,11 +3,13 @@ cmake_minimum_required(VERSION 3.31)
 project(cc4h_vision LANGUAGES CXX)
 
 option(CC4H_BUILD_TESTS "Build cc4h_vision tests?" ON)
-option(CC4H_BUILD_APPS "Build cc4h_vision apps?" ON)
+option(CC4H_BUILD_EXAMPLES "Build cc4h_vision apps?" ON)
+option(CC4H_BUILD_TOOLS "Build cc4h_vision tools?" ON)
 
 add_library(cc4h_vision STATIC)
 
 target_include_directories(cc4h_vision PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_include_directories(cc4h_vision PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_sources(cc4h_vision PRIVATE
     src/exceptions.cpp
 
@@ -22,14 +24,15 @@ target_sources(cc4h_vision PRIVATE
     src/camera/camera.cpp
     src/camera/frame.cpp
     src/camera/init_cameras.cpp
+    src/camera/capture.cpp
 
-    src/cameras/gstreamer_capture.cpp
-    src/cameras/opencv_capture.cpp
-    src/cameras/variants.cpp
-    src/cameras/virtual_capture.cpp
+    src/captures/gstreamer_capture.cpp
+    src/captures/opencv_capture.cpp
+    src/captures/virtual_capture.cpp
 
     src/math/coordinate_system.cpp
     src/math/coordinate_transform.cpp
+    src/math/timestamp.cpp
 
     src/network/nt_entry.cpp
     src/network/network_tables.cpp
@@ -37,37 +40,38 @@ target_sources(cc4h_vision PRIVATE
 )
 
 # Get dependencies
+include(cmake/dependencies.cmake)
 
-find_package(OpenCV REQUIRED)
-
-add_subdirectory(extern/allwpilib SYSTEM)
-add_subdirectory(extern/json SYSTEM)
-add_subdirectory(extern/apriltag SYSTEM)
-add_subdirectory(extern/eigen SYSTEM)
-
-target_link_libraries(cc4h_vision PUBLIC
-    nlohmann_json
-    ntcore
-    cscore
-    cameraserver
-    wpiutil
-    wpinet
-    eigen
-    apriltag
+target_link_libraries(cc4h_vision
+    PRIVATE
+        ntcore
+        cscore
+        cameraserver
+        wpiutil
+        wpinet
+        apriltag
+        opencv_core
+    PUBLIC
+        Eigen3::Eigen
+        nlohmann_json::nlohmann_json
 )
-target_link_libraries(cc4h_vision PUBLIC ${OpenCV_LIBS})
+
+# Tools
+if (CC4H_BUILD_TOOLS)
+
+    add_executable(calibrate tools/calibrate.cpp)
+
+    target_link_libraries(calibrate PRIVATE cc4h_vision opencv_core)
+
+endif()
 
 # Examples
-if (CC4H_BUILD_APPS)
+if (CC4H_BUILD_EXAMPLES)
 
-    find_package(OpenCV REQUIRED COMPONENTS objdetect calib3d)
-
-    add_executable(single app/single.cpp)
-    add_executable(calibrate app/calibrate.cpp)
-    add_executable(testing app/testing.cpp)
+    add_executable(single examples/singlecam.cpp)
+    add_executable(testing examples/multicam.cpp)
 
     target_link_libraries(single PRIVATE cc4h_vision)
-    target_link_libraries(calibrate PRIVATE cc4h_vision ${OpenCV_LIBS})
     target_link_libraries(testing PRIVATE cc4h_vision)
 
 endif()
@@ -78,7 +82,6 @@ if (CC4H_BUILD_TESTS)
     include(CTest)
     enable_testing()
 
-    add_subdirectory(extern/Catch2)
     add_executable(unit_tests
         tests/test_coordinates.cpp
         tests/test.cpp

@@ -4,14 +4,14 @@
 #include <opencv2/core/mat.hpp>
 
 #include "cc4h_vision/camera/frame.hpp"
-#include "cscore_cv.h"
+#include "cscore_cpp.h"
 
 namespace cc4h_vision {
 
 class VideoStream {
     cs::CvSource cv_source;
     Resolution res;
-    cv::Mat image;
+    Frame image;
 
 public:
     VideoStream(const std::string& stream_name, Resolution resolution) noexcept;

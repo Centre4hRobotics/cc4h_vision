@@ -1,15 +1,13 @@
 #ifndef CAMERA_HPP
 #define CAMERA_HPP
 
-#include <opencv2/core.hpp>
-#include <opencv2/imgproc.hpp>
-#include <opencv2/opencv.hpp>
+#include <memory>
+#include <nlohmann/json.hpp>
 
 #include "Eigen/Geometry"
 #include "cc4h_vision/camera/camera_calibration.hpp"
+#include "cc4h_vision/camera/capture.hpp"
 #include "cc4h_vision/camera/frame.hpp"
-#include "cc4h_vision/cameras/variants.hpp"
-#include "nlohmann/json.hpp"
 
 namespace cc4h_vision {
 
@@ -19,13 +17,14 @@ namespace cc4h_vision {
  */
 class Camera {
 private:
-    CaptureVariant capture;
+    CameraCalibration calibration;
+    Eigen::Isometry3d pose;
+    Frame gray_frame;
+    std::unique_ptr<Capture> capture;
+    unsigned int rotate_dist;
+    int index;
     bool color;
     Frame raw_frame;
-    Frame gray_frame;
-    CameraCalibration calibration;
-    unsigned int rotate_dist;
-    Eigen::Isometry3d pose;
 
 public:
     /**
@@ -35,7 +34,7 @@ public:
      * be right-side-up.
      * @param capture_settings A pointer to the capture used by this camera.
      */
-    Camera(CameraCalibration calibration, unsigned int rotation,
+    Camera(CameraCalibration calibration, unsigned int rotation, int index,
            const nlohmann::json& capture_settings,
            Eigen::Isometry3d pose = Eigen::Isometry3d::Identity()) noexcept;
 
@@ -78,6 +77,9 @@ public:
 
     [[nodiscard]]
     const Eigen::Isometry3d& get_pose() const noexcept;
+
+    [[nodiscard]]
+    int get_index() const noexcept;
 };
 
 }  // namespace cc4h_vision

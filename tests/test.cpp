@@ -51,7 +51,7 @@ cc4h_vision::Camera cc4h_vision::testing::mock_camera(
         nlohmann::json::parse(calibration_settings);
     cc4h_vision::CameraCalibration calibration{calibration_json};
 
-    cc4h_vision::Camera cam{calibration, 0, capture_json, pose};
+    cc4h_vision::Camera cam{calibration, 0, 0, capture_json, pose};
 
     return cam;
 }

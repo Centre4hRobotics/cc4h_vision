@@ -15,26 +15,13 @@
             "binaryDir": "${sourceDir}/build/default",
 
             "cacheVariables": {
-                "WITH_JAVA": "OFF",
-                "WITH_WPIMATH": "OFF",
-                "WITH_WPILIB": "OFF",
-                "WITH_TESTS": "OFF",
-                "WITH_SIMULATION_MODULES": "OFF",
-                "WITH_BENCHMARK": "OFF",
-                "WITH_GUI": "OFF",
-                "NO_WERROR": "ON",
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-                "CMAKE_CXX_STANDARD": "23",
+                "CMAKE_CXX_STANDARD": "26",
                 "CMAKE_CXX_STANDARD_REQUIRED": "TRUE",
                 "CMAKE_CXX_SCAN_FOR_MODULES": "OFF",
-                "BUILD_SHARED_LIBS": "OFF",
-                "BUILD_EXAMPLES": "OFF",
-                "BUILD_PYTHON_WRAPPER": "OFF",
-                "JSON_MultipleHeaders": "OFF",
-                "BUILD_TESTING": "OFF",
                 "CMAKE_BUILD_TYPE": "RelWithDebInfo",
                 "CC4H_BUILD_TESTS": "OFF",
-                "CC4H_BUILD_APPS": "OFF"
+                "CC4H_BUILD_EXAMPLES": "OFF"
             }
         },
         {
@@ -45,7 +32,7 @@
             "binaryDir": "${sourceDir}/build/debug",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug",
-                "CC4H_BUILD_APPS": "OFF",
+                "CC4H_BUILD_EXAMPLES": "OFF",
                 "CC4H_BUILD_TESTS": "OFF",
                 "CMAKE_C_COMPILER_LAUNCHER": "ccache",
                 "CMAKE_CXX_COMPILER_LAUNCHER": "ccache"
@@ -68,7 +55,7 @@
             "inherits": "debug",
             "binaryDir": "${sourceDir}/build/debug-apps",
             "cacheVariables": {
-                "CC4H_BUILD_APPS": "ON"
+                "CC4H_BUILD_EXAMPLES": "ON"
             }
         },
         {
@@ -78,7 +65,7 @@
             "inherits": "debug",
             "binaryDir": "${sourceDir}/build/debug-all",
             "cacheVariables": {
-                "CC4H_BUILD_APPS": "ON",
+                "CC4H_BUILD_EXAMPLES": "ON",
                 "CC4H_BUILD_TESTS": "ON"
             }
         },
@@ -90,7 +77,7 @@
             "binaryDir": "${sourceDir}/build/release",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release",
-                "CC4H_BUILD_APPS": "OFF",
+                "CC4H_BUILD_EXAMPLES": "OFF",
                 "CC4H_BUILD_TESTS": "OFF"
             }
         },
@@ -101,7 +88,7 @@
             "inherits": "release",
             "binaryDir": "${sourceDir}/build/release-apps",
             "cacheVariables": {
-                "CC4H_BUILD_APPS": "ON"
+                "CC4H_BUILD_EXAMPLES": "ON"
             }
         }
     ],

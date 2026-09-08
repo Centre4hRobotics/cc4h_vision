@@ -2,7 +2,7 @@
 #define CAMERA_UTIL_HPP
 
 #include <Eigen/Core>
-#include <opencv2/core/mat.hpp>
+#include <cstddef>
 
 namespace cc4h_vision {
 
@@ -17,12 +17,17 @@ struct Resolution {
 };
 
 /**
- * A thin wrapper around cv::Mat for representing an image frame.
+ * Represents an image.
  */
 struct Frame {
-    cv::Mat data;
     Resolution resolution;
-    Frame(bool color, Resolution resolution) noexcept;
+
+    unsigned int channels;  /// 1 = grayscale, 3 = RGB/BGR
+    std::size_t stride;     /// Bytes per row
+    std::vector<std::uint8_t> data;
+
+    Frame(Resolution resolution, int channels = 1,
+          std::size_t stride_in = 0) noexcept;
 };
 
 }  // namespace cc4h_vision

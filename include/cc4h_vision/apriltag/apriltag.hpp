@@ -13,7 +13,7 @@
 #include "cc4h_vision/exceptions.hpp"
 
 extern "C" {
-#include "apriltag.h"
+#include "apriltag/apriltag.h"
 }
 
 namespace cc4h_vision {

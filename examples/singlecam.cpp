@@ -1,21 +1,32 @@
+#include <Eigen/Geometry>
+#include <fstream>
 #include <nlohmann/json.hpp>
-#include <opencv2/highgui.hpp>
 #include <vector>
 
-#include "Eigen/Geometry"
 #include "cc4h_vision/vision.hpp"
 
 using json = nlohmann::json;
+using namespace cc4h_vision;
 
 int main() {
-    std::vector<cc4h_vision::Camera> cameras = cc4h_vision::initialize_cameras(
-        "app/settings.json", "app/calibration.json");
+    json settings;
+    {
+        std::ifstream file{"examples/settings.json"};
+        settings = nlohmann::json::parse(file);
+    }
 
-    cc4h_vision::AprilTagDetector detector{4};
-    cc4h_vision::TagFilter filter{};
+    std::vector<cc4h_vision::Camera> cameras = cc4h_vision::initialize_cameras(
+        "examples/settings.json", "examples/calibration.json");
+
+    AprilTagDetector detector{4};
+
+    TagFilter filter{settings};
+
     cc4h_vision::MultiTagPoseEstimator multitag{cameras[0].get_calibration()};
 
-    cc4h_vision::NetworkTables table{4027, "vision", true};
+    cc4h_vision::NetworkTable table{settings.value("team", 0), "vision",
+                                    settings.value("is_table_host", false)};
+
     cc4h_vision::VideoStream stream{"Video",
                                     cameras[0].get_calibration().resolution};
 
@@ -23,13 +34,11 @@ int main() {
 
     // Main loop
     while (true) {
-        // Update images
-        for (cc4h_vision::Camera& camera : cameras) {
-            camera.update();
-        }
+        // Update image
+        cameras[0].update();
+        cc4h_vision::Frame& raw_image = cameras[0].get_raw_frame();
 
         // get tags
-        cc4h_vision::Frame& raw_image = cameras[0].get_raw_frame();
         std::vector<cc4h_vision::AprilTag> tags =
             detector.detect(cameras[0].get_gray_frame());
 
@@ -44,8 +53,7 @@ int main() {
         }
 
         // pass tags into multitag
-        auto pose_opt = multitag(tags);
-        if (pose_opt) {
+        if (auto pose_opt = multitag(tags)) {
             global_pose = *pose_opt;
         }
 

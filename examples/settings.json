@@ -15,7 +15,8 @@
             "rotation": 90
         }
     ],
-
+    "team": 4027,
+    "is_table_host": true,
     "allow": [4, 6, 7, 9, 12],
     "deny": null
 }

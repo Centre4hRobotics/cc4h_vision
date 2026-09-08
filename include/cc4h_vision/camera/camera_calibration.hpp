@@ -1,13 +1,10 @@
-#ifndef CAMERA_CALIBRATION_HPP
-#define CAMERA_CALIBRATION_HPP
+#ifndef CC4H_CAMERA_CALIBRATION_HPP
+#define CC4H_CAMERA_CALIBRATION_HPP
 
-#include <opencv2/core/hal/interface.h>
-
-#include <opencv2/core/mat.hpp>
-#include <opencv2/core/matx.hpp>
+#include <Eigen/Core>
+#include <nlohmann/json.hpp>
 
 #include "cc4h_vision/camera/frame.hpp"
-#include "nlohmann/json.hpp"
 
 namespace cc4h_vision {
 
@@ -23,14 +20,10 @@ struct CameraCalibration {
      * The intrinsics matrix of the camera.
      * @see https://ksimek.github.io/2013/08/13/intrinsic
      */
-    cv::Matx33d intrinsic;
-    cv::Mat distortion;
+    Eigen::Matrix3d intrinsic;
+    Eigen::RowVectorXd distortion;
     unsigned int rotation;
 
-    /**
-     * Constructs a "perfect" camera.
-     */
-    CameraCalibration() noexcept;
     /**
      * Constructs a camera's calibration from a JSON profile
      */
@@ -39,4 +32,4 @@ struct CameraCalibration {
 
 }  // namespace cc4h_vision
 
-#endif  // CAMERA_CALIBRATION_HPP
+#endif  // CC4H_CAMERA_CALIBRATION_HPP

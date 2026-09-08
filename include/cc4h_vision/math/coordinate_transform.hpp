@@ -1,9 +1,6 @@
 #ifndef COORDINATE_TRANSFORM_HPP
 #define COORDINATE_TRANSFORM_HPP
 
-#include <opencv2/core/matx.hpp>
-#include <opencv2/core/types.hpp>
-
 #include "Eigen/Core"
 #include "Eigen/Geometry"
 #include "cc4h_vision/math/coordinate_system.hpp"
@@ -15,17 +12,17 @@ class CoordinateTransform {
 public:
     [[nodiscard]]
     Eigen::Vector3d apply(const Eigen::Vector3d& vector) const noexcept;
-    [[nodiscard]]
-    cv::Point3d apply(const cv::Point3d& point) const noexcept;
-    [[nodiscard]]
-    cv::Vec3d apply(const cv::Vec3d& vector) const noexcept;
+    //[[nodiscard]]
+    // cv::Point3d apply(const cv::Point3d& point) const noexcept;
+    //[[nodiscard]]
+    // cv::Vec3d apply(const cv::Vec3d& vector) const noexcept;
     [[nodiscard]]
     Eigen::Quaterniond apply(
         const Eigen::Quaterniond& quaternion) const noexcept;
     [[nodiscard]]
     Eigen::Matrix3d apply(const Eigen::Matrix3d& matrix) const noexcept;
-    [[nodiscard]]
-    cv::Matx33d apply(const cv::Matx33d& matrix) const noexcept;
+    //[[nodiscard]]
+    // cv::Matx33d apply(const cv::Matx33d& matrix) const noexcept;
     [[nodiscard]]
     Eigen::Isometry3d apply(const Eigen::Isometry3d& isometry) const noexcept;
 

@@ -2,8 +2,6 @@
 #define CC4H_MULTITAG_HPP
 
 #include <expected>
-#include <opencv2/core/mat.hpp>
-#include <optional>
 
 #include "Eigen/Geometry"
 #include "cc4h_vision/apriltag/apriltag.hpp"

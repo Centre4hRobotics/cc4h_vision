@@ -11,5 +11,5 @@ WarningsAsErrors: '*'
 SystemHeaders: false
 FormatStyle: 'file'
 
-HeaderFilterRegex: 'cc4h_vision/(include|src|tests|app)/.*'
-ExcludeHeaderFilterRegex: '^.*/extern/.*'
+HeaderFilterRegex: '^.*/cc4h_vision/(include|src|tests|app)/.*'
+ExcludeHeaderFilterRegex: '^.*/build/.*'

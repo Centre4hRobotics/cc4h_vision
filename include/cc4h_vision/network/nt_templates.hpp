@@ -7,6 +7,9 @@
 
 namespace cc4h_vision {
 
+/**
+ * @brief Removes duplicate types from a variant
+ */
 template <typename Variant>
 struct unique_variant;
 

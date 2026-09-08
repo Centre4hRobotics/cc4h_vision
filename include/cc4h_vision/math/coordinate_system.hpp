@@ -1,12 +1,6 @@
 #ifndef COORDINATE_SYSTEM_HPP
 #define COORDINATE_SYSTEM_HPP
 
-#include <opencv2/core/hal/interface.h>
-
-#include <opencv2/core/mat.hpp>
-#include <opencv2/core/matx.hpp>
-#include <opencv2/core/quaternion.hpp>
-
 #include "Eigen/Core"
 
 namespace cc4h_vision {
