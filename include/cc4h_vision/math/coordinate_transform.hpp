@@ -6,6 +6,10 @@
 #include "cc4h_vision/math/coordinate_system.hpp"
 namespace cc4h_vision {
 
+/**
+ * @brief Helper class to help transform between coordinate systems
+ * 
+ */
 class CoordinateTransform {
     Eigen::Matrix3d C;
 

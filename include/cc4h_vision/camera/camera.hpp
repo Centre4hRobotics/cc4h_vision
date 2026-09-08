@@ -75,6 +75,12 @@ public:
     [[nodiscard]] auto get_calibration() const noexcept
         -> const CameraCalibration&;
 
+    /**
+     * @brief Get the pose from camera to object
+     * @note This brief is unverified and may contain inaccurate details
+     * 
+     * @return const Eigen::Isometry3d& 
+     */
     [[nodiscard]]
     const Eigen::Isometry3d& get_pose() const noexcept;
 

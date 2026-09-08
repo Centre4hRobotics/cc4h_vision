@@ -9,15 +9,16 @@
 namespace cc4h_vision {
 
 /**
- * Represents the calibration data of a camera.
+ * @brief Represents the calibration data of a camera.
  */
 struct CameraCalibration {
     /**
-     * The resolution of the camera. (x,y)
+     * @brief The resolution of the camera. (x,y)
      */
     Resolution resolution;
+
     /**
-     * The intrinsics matrix of the camera.
+     * @brief The intrinsics matrix of the camera.
      * @see https://ksimek.github.io/2013/08/13/intrinsic
      */
     Eigen::Matrix3d intrinsic;
@@ -25,7 +26,7 @@ struct CameraCalibration {
     unsigned int rotation;
 
     /**
-     * Constructs a camera's calibration from a JSON profile
+     * @brief Constructs a camera's calibration from a JSON profile
      */
     explicit CameraCalibration(const nlohmann::json& camera_profile) noexcept;
 };

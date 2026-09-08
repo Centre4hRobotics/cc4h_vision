@@ -6,6 +6,10 @@
 
 namespace cc4h_vision {
 
+/**
+ * @brief Represents an image resolution.
+ * 
+ */
 struct Resolution {
     int width = 0;
     int height = 0;
@@ -17,7 +21,7 @@ struct Resolution {
 };
 
 /**
- * Represents an image.
+ * @brief Represents an image.
  */
 struct Frame {
     Resolution resolution;

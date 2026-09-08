@@ -16,6 +16,15 @@ enum class SelectAlgorithm {
     SPECIFIC_ID
 };
 
+/**
+ * @brief Factory method to generate an Iterator object over a list of tags with a selected algorithm
+ * 
+ * @param tags List of tags
+ * @param algorithm Iterator algorithm
+ * @param camera Camera object
+ * @param id ID number
+ * @return std::vector<cc4h_vision::AprilTag>::iterator 
+ */
 [[nodiscard]] auto select_tag(std::vector<cc4h_vision::AprilTag>& tags,
                               SelectAlgorithm algorithm,
                               const cc4h_vision::Camera& camera,

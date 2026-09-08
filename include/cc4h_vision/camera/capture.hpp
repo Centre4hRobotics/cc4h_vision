@@ -12,7 +12,7 @@ class Capture;
 
 /**
  * @brief Creates a capture given the capture's settings.
- * @param settings
+ * @param settings Capture settings in JSON
  * @returns The new capture.
  */
 std::unique_ptr<Capture> create_capture(const nlohmann::json& settings);

@@ -4,6 +4,11 @@
 namespace cc4h_vision {
 
 constexpr double MAX_COLOR = 255;
+
+/**
+ * @brief Represents the color used to paint the detection box on the UI
+ * 
+ */
 struct Color {
     double red = 0, green = 0, blue = 0, alpha = MAX_COLOR;
 
@@ -15,6 +20,10 @@ struct Color {
     static const Color YELLOW;
 };
 
+/**
+ * @brief Aliases to commonly used colors
+ * 
+ */
 inline const Color Color::RED{.red = MAX_COLOR};
 inline const Color Color::GREEN{.green = MAX_COLOR};
 inline const Color Color::BLUE{.blue = MAX_COLOR};
